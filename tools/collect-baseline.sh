@@ -55,11 +55,12 @@ capture() {
   done
 } > "$out/device-properties.txt"
 
-capture display.txt dumpsys display
-capture thermal.txt dumpsys thermalservice
-capture battery.txt dumpsys battery
-capture memory.txt dumpsys meminfo dev.idroid.panel
-capture package.txt dumpsys package dev.idroid.panel
+# Pass report basenames without extensions; capture() adds exactly one .txt.
+capture display dumpsys display
+capture thermal dumpsys thermalservice
+capture battery dumpsys battery
+capture memory dumpsys meminfo dev.idroid.panel
+capture package dumpsys package dev.idroid.panel
 
 # This app-private log may be readable only on debuggable builds. Failure is harmless.
 if adb shell run-as dev.idroid.panel test -r files/gpu-host.log >/dev/null 2>&1; then
